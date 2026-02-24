@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: colegas_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cms_user
+      POSTGRES_PASSWORD: cms_pass
+      POSTGRES_DB: colegas_cms
+    ports:
+      - "5433:5432"
+    volumes:
+      - colegas_pgdata:/var/lib/postgresql/data
+
+volumes:
+  colegas_pgdata:
